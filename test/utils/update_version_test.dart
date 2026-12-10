@@ -83,12 +83,12 @@ void main() {
 
   test('About displayVersion is a short one-liner', () {
     expect(BuildConfig.displayVersion.length, lessThanOrEqualTo(24));
-    expect(BuildConfig.displayVersion, '2.6.2 · 1120 · dev');
+    expect(BuildConfig.displayVersion, '2.6.2 · 1210 · dev');
     expect(BuildConfig.versionName.length, lessThanOrEqualTo(16));
-    expect(BuildConfig.versionName, '2.6.2-1120b');
-    expect(VodProxyLog.bootLine, contains('2.6.2-1120b'));
-    expect(VodProxyLog.bootLine, contains('2026112002'));
-    expect(BuildConfig.displayVersion, contains('2.6.2 · 1120'));
+    expect(BuildConfig.versionName, '2.6.2-1210a');
+    expect(VodProxyLog.bootLine, contains('2.6.2-1210a'));
+    expect(VodProxyLog.bootLine, contains('2026121001'));
+    expect(BuildConfig.displayVersion, contains('2.6.2 · 1210'));
     expect(BuildConfig.displayVersion.split('\n'), hasLength(1));
     expect(VodProxyLog.safeTitle('audio2'), '-');
     expect(
