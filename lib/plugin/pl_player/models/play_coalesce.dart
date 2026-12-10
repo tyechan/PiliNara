@@ -4,12 +4,14 @@ class PlayIntent {
     this.play = true,
     this.repeat = false,
     this.hideControls = true,
+    this.userInitiated = false,
     this.position,
   });
 
   final bool play;
   final bool repeat;
   final bool hideControls;
+  final bool userInitiated;
   final Duration? position;
 
   PlayIntent merge(PlayIntent next) {
@@ -17,6 +19,7 @@ class PlayIntent {
       play: next.play,
       repeat: next.repeat,
       hideControls: next.hideControls,
+      userInitiated: next.userInitiated,
       position: next.position ?? position,
     );
   }
