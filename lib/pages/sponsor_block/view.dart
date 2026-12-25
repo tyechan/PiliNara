@@ -33,7 +33,7 @@ class SponsorBlockPage extends StatefulWidget {
 }
 
 class _SponsorBlockPageState extends State<SponsorBlockPage> {
-  final _url = 'https://github.com/hanydd/BilibiliSponsorBlock';
+  final _url = 'https://github.com/BilibiliSponsorBlock';
   final _textController = TextEditingController();
   double _blockLimit = Pref.blockLimit;
   final _blockSettings = Pref.blockSettings;
@@ -660,14 +660,17 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                         (btnContext as Element).markNeedsBuild();
                       }
                     },
-                    itemBuilder: (context) => SkipType.values
-                        .map(
-                          (item) => PopupMenuItem<SkipType>(
-                            value: item,
-                            child: Text(item.label),
-                          ),
-                        )
-                        .toList(),
+                    itemBuilder: (context) =>
+                        (item.first.isFullVideoOnly
+                                ? const [SkipType.showOnly, SkipType.disable]
+                                : SkipType.values)
+                            .map(
+                              (item) => PopupMenuItem<SkipType>(
+                                value: item,
+                                child: Text(item.label),
+                              ),
+                            )
+                            .toList(),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Text.rich(
